@@ -1,0 +1,59 @@
+/* Le container qui contient tes 3 cartes */
+.cards {
+  display: flex;
+  flex-wrap: wrap;      /* Permet de passer à la ligne */
+  justify-content: center; /* Centre la 3ème carte quand elle est seule sur sa ligne */
+  gap: 20px;            /* Espace entre les cartes */
+  padding: 20px 0;
+}
+
+/* Style de base pour chaque carte */
+.card {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+  
+  /* REGLAGE DES LIGNES : */
+  flex-basis: calc(50% - 20px); /* Prend un peu moins de la moitié pour en mettre 2 par ligne */
+  flex-grow: 1;                 /* Permet à la 3ème carte de s'étaler ou de se centrer */
+  max-width: 500px;             /* Empêche les cartes de devenir trop géantes sur grand écran */
+}
+
+/* Ajustement spécifique pour la 3ème carte (celle du Beach) */
+/* On lui dit de prendre plus de place ou de rester centrée */
+.card:last-child {
+  flex-basis: 60%; /* Elle sera un peu plus large et centrée grâce au justify-content du parent */
+}
+
+/* Garde tes réglages d'images et de textes que tu avais */
+.card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.card-content {
+  padding-left: 20px;
+}
+
+.card h3 {
+  font-size: 18px;
+  margin: 0 0 5px 0;
+}
+
+.card p {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* OPTIONNEL : Sur mobile, on repasse tout à 1 seule carte par ligne */
+@media (max-width: 768px) {
+  .card, .card:last-child {
+    flex-basis: 100%;
+  }
+}
